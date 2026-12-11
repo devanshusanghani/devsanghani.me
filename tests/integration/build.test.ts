@@ -185,3 +185,14 @@ describe('site files', () => {
     expect(leaked).toEqual([]);
   });
 });
+
+describe('built images', () => {
+  // Astro's image service re-encodes photos; make sure nothing it writes carries metadata.
+  it('carry no EXIF, XMP, IPTC, ICC, comments or text chunks', async () => {
+    const { findMetadata, walkImages } = await import('../image-metadata');
+    const leaks = walkImages(DIST)
+      .map((f) => [relative(DIST, f), findMetadata(readFileSync(f), f)] as const)
+      .filter(([, found]) => found.length);
+    expect(leaks).toEqual([]);
+  });
+});

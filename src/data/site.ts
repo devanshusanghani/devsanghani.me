@@ -5,10 +5,10 @@ export const SITE = {
   url: 'https://devsanghani.me',
   name: 'Dev Sanghani',
   fullName: 'Devanshu Sanghani',
-  title: 'Dev Sanghani | AI & Vehicle Cybersecurity Researcher',
+  title: 'Dev Sanghani | Vehicle Cybersecurity Researcher',
   description:
     'Dev Sanghani is a cybersecurity researcher and Systems Engineering PhD student at Colorado State University working on heavy vehicle, embedded and AI security.',
-  jobTitle: 'AI Cybersecurity Researcher',
+  jobTitle: 'Vehicle Cybersecurity Researcher',
   tagline: 'Securing the machines that move the world.',
   location: { city: 'Fort Collins', region: 'Colorado', country: 'US' },
   image: '/og-default.png',
@@ -26,6 +26,8 @@ export const NAV = [
 export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devanshusanghani/' },
   { label: 'GitHub', href: 'https://github.com/devanshusanghani' },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=FOYM6kGUONsC' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@sanghanidevanshu' },
   { label: 'Bluesky', href: 'https://bsky.app/profile/devsanghani.me' },
   { label: 'Mastodon', href: 'https://hometech.social/@typing', rel: 'me' },
   { label: 'X', href: 'https://x.com/Dev_Sanghani' },
@@ -125,7 +127,7 @@ export const EDUCATION = [
 export const PUBLICATIONS = [
   {
     title: 'Sensor and Model Development for Real-Time Driver Identification',
-    venue: 'OSTI technical report',
+    venue: 'Oak Ridge National Laboratory technical report, 2026',
     url: 'https://doi.org/10.2172/3520416',
   },
 ] as const;
@@ -136,6 +138,15 @@ export const HIGHLIGHTS = [
   'Cyberseed: 12th place',
   'Mastercard Cybersecurity Virtual Experience',
 ] as const;
+
+// Week-long, hands-on security challenges Dev attended. Links go to each event's official site (CyberBoat has none, so it links to the host's write-up).
+export const CHALLENGES: { name: string; domain: string; href?: string }[] = [
+  { name: 'CyberTruck Challenge', domain: 'Heavy vehicles', href: 'https://www.cybertruckchallenge.org/' },
+  { name: 'CyberAuto Challenge', domain: 'Passenger vehicles', href: 'https://www.cyberauto-challenge.org/' },
+  { name: 'CyberTractor Challenge', domain: 'Agriculture', href: 'https://cybertractorchallenge.org/' },
+  { name: 'CyberBoat Challenge', domain: 'Maritime', href: 'https://www.uscb.edu/uscbe-informed/2025-01-07-cyberboat.html' },
+  { name: 'CyberMedical Challenge', domain: 'Medical devices', href: 'https://www.cybermedicalchallenge.org/' },
+];
 
 export const SKILLS = [
   'Vehicle & embedded security',
@@ -162,8 +173,8 @@ export const HOBBIES: Hobby[] = [
   {
     title: 'Music on YouTube',
     kicker: 'Listen',
-    body: 'Covers, playlists and whatever has been on repeat lately. The best debugging soundtrack is the one you made yourself.',
-    // TODO(Dev): add your channel, e.g. { href: 'https://www.youtube.com/@yourhandle', label: 'Watch on YouTube' }
+    body: 'A few dozen hand-built playlists: classical, EDM, Latin, French, Brazilian, country, oldies and whatever has been on repeat lately. The best debugging soundtrack is one you curated yourself.',
+    link: { href: 'https://www.youtube.com/@sanghanidevanshu/playlists', label: 'Browse my playlists' },
   },
   {
     title: 'Camping & the outdoors',

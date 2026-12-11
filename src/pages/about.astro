@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { EDUCATION, EXPERIENCE, HIGHLIGHTS, LANGUAGES, PUBLICATIONS, SITE, SKILLS } from '../data/site';
+import { CHALLENGES, EDUCATION, EXPERIENCE, HIGHLIGHTS, LANGUAGES, PUBLICATIONS, SITE, SKILLS } from '../data/site';
 import { formatMonth } from '../lib/posts';
 import { breadcrumbJsonLd, personJsonLd } from '../lib/seo';
 import { PHOTOS } from '../data/photos';
@@ -33,15 +33,15 @@ import { PHOTOS } from '../data/photos';
         <p>Based in {SITE.location.city}, {SITE.location.region}. I speak {LANGUAGES.join(', ')}.</p>
       </div>
     </div>
-    <Image src={PHOTOS.portraitOutdoors.src} alt={PHOTOS.portraitOutdoors.alt} width={560} quality={80} class="portrait" loading="eager" />
+    <Image src={PHOTOS.redCarpet.src} alt={PHOTOS.redCarpet.alt} width={560} quality={80} class="portrait" loading="eager" />
   </section>
 
   <section class="section wrap" aria-labelledby="exp">
     <div class="exp-head">
       <h2 id="exp" class="section-title">Experience</h2>
       <figure class="lab" data-reveal>
-        <Image src={PHOTOS.truck2.src} alt={PHOTOS.truck2.alt} width={640} height={420} fit="cover" quality={78} loading="lazy" />
-        <figcaption class="mono muted">{PHOTOS.truck2.caption}</figcaption>
+        <Image src={PHOTOS.engineLab.src} alt={PHOTOS.engineLab.alt} width={640} height={420} fit="cover" quality={78} loading="lazy" />
+        <figcaption class="mono muted">{PHOTOS.engineLab.caption}</figcaption>
       </figure>
     </div>
     <ol class="timeline">
@@ -103,8 +103,31 @@ import { PHOTOS } from '../data/photos';
           ))
         }
       </ul>
+      <p>
+        <a href="https://scholar.google.com/citations?user=FOYM6kGUONsC" rel="noopener noreferrer" target="_blank"
+          >All publications on Google Scholar<span class="sr-only"> (opens in a new tab)</span></a
+        >
+      </p>
       <h2>Highlights</h2>
       <ul class="plain">{HIGHLIGHTS.map((h) => <li>{h}</li>)}</ul>
+      <h2>Cyber challenges</h2>
+      <ul class="plain">
+        {
+          CHALLENGES.map((c) => (
+            <li>
+              {c.href ? (
+                <a href={c.href} rel="noopener noreferrer" target="_blank">
+                  {c.name}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                c.name
+              )}
+              <span class="muted"> · {c.domain}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
     <div>
       <h2>Skills</h2>

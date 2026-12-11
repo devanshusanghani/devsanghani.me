@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXPERIENCE, HOBBIES, NAV, PUBLICATIONS, SITE, SOCIALS } from './site';
+import { CHALLENGES, EXPERIENCE, HOBBIES, NAV, PUBLICATIONS, SITE, SOCIALS } from './site';
 
 // Guards the hand-edited data file: a typo here should fail CI, not ship.
 describe('site data', () => {
@@ -14,6 +14,7 @@ describe('site data', () => {
       ...SOCIALS.map((s) => s.href),
       ...PUBLICATIONS.map((p) => p.url),
       ...HOBBIES.flatMap((h) => (h.link ? [h.link.href] : [])),
+      ...CHALLENGES.flatMap((c) => (c.href ? [c.href] : [])),
     ];
     for (const href of links) expect(new URL(href).protocol, href).toBe('https:');
   });

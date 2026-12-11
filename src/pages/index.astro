@@ -9,7 +9,7 @@ import { publishedPosts } from '../lib/posts';
 import { personJsonLd, websiteJsonLd } from '../lib/seo';
 import { PHOTOS } from '../data/photos';
 
-const mosaic = [PHOTOS.halfDome, PHOTOS.funnyFace, PHOTOS.hammockCamp, PHOTOS.summit];
+const mosaic = [PHOTOS.underTheArch, PHOTOS.soldering, PHOTOS.hammockSelfie, PHOTOS.catShoulder];
 
 const projects = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 const posts = publishedPosts(await getCollection('blog'), import.meta.env.DEV).slice(0, 3);
