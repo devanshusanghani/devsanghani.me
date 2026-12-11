@@ -1,0 +1,102 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, publishedPosts, readingTime, slugify } from '../../lib/posts';
+import { blogPostingJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const posts = publishedPosts(await getCollection('blog'), import.meta.env.DEV);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const path = `/blog/${post.id}/`;
+const minutes = readingTime(post.body ?? '');
+---
+
+<Base
+  title={title}
+  description={description}
+  type="article"
+  published={pubDate}
+  updated={updatedDate}
+  jsonLd={[
+    blogPostingJsonLd({ title, description, path, published: pubDate, updated: updatedDate, tags }),
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Writing', path: '/blog/' },
+      { name: title, path },
+    ]),
+  ]}
+>
+  <article class="wrap page">
+    <header class="post-head">
+      <a href="/blog/" class="back mono">← All posts</a>
+      <h1>{title}</h1>
+      <p class="meta mono muted">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <>
+              {' · updated '}
+              <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </>
+          )
+        }
+        {` · ${minutes} min read`}
+      </p>
+      <ul class="tags" aria-label="Tags">
+        {
+          tags.map((t) => (
+            <li>
+              <a class="tag" href={`/blog/tags/${slugify(t)}/`}>
+                #{t}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .post-head {
+    max-width: var(--prose);
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .back {
+    display: inline-block;
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  .meta {
+    font-size: 0.8rem;
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

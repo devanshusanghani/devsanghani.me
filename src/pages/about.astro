@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { EDUCATION, EXPERIENCE, HIGHLIGHTS, LANGUAGES, PUBLICATIONS, SITE, SKILLS } from '../data/site';
+import { formatMonth } from '../lib/posts';
+import { breadcrumbJsonLd, personJsonLd } from '../lib/seo';
+import profile from '../assets/profile.jpg';
+---
+
+<Base
+  title="About"
+  description="Experience, education and publications of Dev Sanghani: cybersecurity researcher, former information security analyst and systems engineer."
+  type="profile"
+  jsonLd={[personJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
+>
+  <section class="wrap intro">
+    <div>
+      <p class="kicker">About</p>
+      <h1>Hi, I'm Dev.</h1>
+      <div class="prose bio">
+        <p>
+          I'm a cybersecurity researcher and Systems Engineering PhD student at Colorado State University, where I
+          work in the <a href="https://systemscyber.engr.colostate.edu" rel="noopener noreferrer" target="_blank"
+            >SystemsCyber Lab<span class="sr-only"> (opens in a new tab)</span></a
+          > on embedded and heavy vehicle security.
+        </p>
+        <p>
+          Before that I earned an MS in Cybersecurity at Michigan Tech, taught and ran workshops for hundreds of
+          students, protected regulated data as an information security analyst, and spent two years shipping
+          production software at Infosys. I like problems where software meets the physical world and where a
+          mistake costs more than a page refresh.
+        </p>
+        <p>Based in {SITE.location.city}, {SITE.location.region}. I speak {LANGUAGES.join(', ')}.</p>
+      </div>
+    </div>
+    <Image src={profile} alt="Portrait of Dev Sanghani" width={480} quality={80} class="portrait" loading="eager" />
+  </section>
+
+  <section class="section wrap" aria-labelledby="exp">
+    <h2 id="exp" class="section-title">Experience</h2>
+    <ol class="timeline">
+      {
+        EXPERIENCE.map((role) => (
+          <li data-reveal>
+            <p class="when mono muted">
+              {formatMonth(role.start)} to {formatMonth(role.end)}
+            </p>
+            <div>
+              <h3>{role.title}</h3>
+              <p class="org">
+                {role.org} <span class="muted">· {role.location}</span>
+              </p>
+              {role.points && (
+                <ul class="muted">
+                  {role.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap cols" aria-label="Education, publications and highlights">
+    <div>
+      <h2>Education</h2>
+      <ul class="plain">
+        {
+          EDUCATION.map((e) => (
+            <li>
+              <strong>{e.degree}</strong>
+              <br />
+              <span class="muted">
+                {e.school} · {e.years}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Publications</h2>
+      <ul class="plain">
+        {
+          PUBLICATIONS.map((p) => (
+            <li>
+              <a href={p.url} rel="noopener noreferrer" target="_blank">
+                {p.title}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <br />
+              <span class="muted">{p.venue}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <h2>Highlights</h2>
+      <ul class="plain">{HIGHLIGHTS.map((h) => <li>{h}</li>)}</ul>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <ul class="skills">{SKILLS.map((s) => <li class="tag">{s}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.045em;
+  }
+  .bio {
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+  .portrait {
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+  }
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .when {
+    font-size: 0.8rem;
+    margin: 0.3rem 0 0;
+  }
+  .timeline h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.25rem;
+  }
+  .org {
+    margin: 0 0 0.75rem;
+  }
+  .timeline ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 3rem;
+  }
+  .cols h2 {
+    font-size: var(--step-1);
+    margin-top: 0;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+  }
+  .plain li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .skills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  @media (max-width: 52rem) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .timeline > li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

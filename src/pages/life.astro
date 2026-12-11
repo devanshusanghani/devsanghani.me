@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { HOBBIES } from '../data/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+---
+
+<Base
+  title="Off the clock"
+  description="What Dev Sanghani does after work: making music on YouTube, camping in the Colorado outdoors, capture-the-flag competitions and homelab tinkering."
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Off the clock', path: '/life/' }])]}
+>
+  <section class="wrap page">
+    <p class="kicker">Off the clock</p>
+    <h1>The human behind the terminal.</h1>
+    <p class="muted lede">Security is the job. These are the things that keep me curious, rested and slightly sunburnt.</p>
+    <div class="grid">
+      {
+        HOBBIES.map((h, i) => (
+          <article class="card hobby" data-reveal>
+            <p class="mono num">
+              0{i + 1} / {h.kicker}
+            </p>
+            <h2>{h.title}</h2>
+            <p class="muted">{h.body}</p>
+            {h.link && (
+              <a class="btn" href={h.link.href} rel="noopener noreferrer" target="_blank">
+                {h.link.label} ↗<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+  .lede {
+    font-size: var(--step-1);
+    max-width: 44ch;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .hobby {
+    min-height: 16rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hobby h2 {
+    font-size: var(--step-2);
+  }
+  .hobby .btn {
+    margin-top: auto;
+  }
+  .num {
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+</style>

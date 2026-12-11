@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Work"
+  description="Research and engineering projects by Dev Sanghani across heavy vehicle security, machine learning, LLMs and enterprise security."
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/projects/' }])]}
+>
+  <section class="wrap page">
+    <p class="kicker">Work</p>
+    <h1>Research & projects</h1>
+    <p class="muted lede">From truck networks to teaching assistants: things I've researched, built and broken.</p>
+    <div class="cards">{projects.map((project) => <ProjectCard project={project} headingLevel="h2" />)}</div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.045em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    max-width: 40ch;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+</style>
