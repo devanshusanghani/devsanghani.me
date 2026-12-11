@@ -6,7 +6,7 @@ Static HTML, no tracking, no third-party scripts, a strict Content Security Poli
 ## Quick start
 
 ```bash
-nvm use            # Node 22+
+nvm use            # Node 22.23.4+ (Astro 7 requirement)
 npm ci
 npm run dev        # http://localhost:4321
 ```
