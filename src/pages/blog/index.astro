@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, tagCounts } from '../../lib/posts';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const posts = publishedPosts(await getCollection('blog'), import.meta.env.DEV);
+const tags = tagCounts(posts);
+---
+
+<Base
+  title="Writing"
+  description="Blog posts by Dev Sanghani on cybersecurity, vehicle security research, Linux, homelabs and lessons from the lab."
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Writing', path: '/blog/' }])]}
+>
+  <section class="wrap page">
+    <p class="kicker">Writing</p>
+    <h1>Notes from the lab</h1>
+    <p class="muted lede">
+      Guides, research notes and things I wish someone had written down for me. Subscribe via <a href="/rss.xml">RSS</a>.
+    </p>
+    {
+      tags.length > 0 && (
+        <ul class="tags" aria-label="Browse by tag">
+          {tags.map((t) => (
+            <li>
+              <a class="tag" href={`/blog/tags/${t.slug}/`}>
+                #{t.tag} <span aria-hidden="true">{t.count}</span>
+                <span class="sr-only">({t.count} posts)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <PostList posts={posts} headingLevel="h2" />
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.045em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    max-width: 44ch;
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

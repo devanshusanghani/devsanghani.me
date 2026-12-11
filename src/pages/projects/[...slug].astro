@@ -1,0 +1,85 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const path = `/projects/${project.id}/`;
+---
+
+<Base
+  title={project.data.title}
+  description={project.data.summary}
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Work', path: '/projects/' },
+      { name: project.data.title, path },
+    ]),
+  ]}
+>
+  <article class="wrap page">
+    <a href="/projects/" class="back mono">← All work</a>
+    <p class="kicker">{project.data.year} · {project.data.role}</p>
+    <h1>{project.data.title}</h1>
+    <p class="lede muted">{project.data.summary}</p>
+    <ul class="tags" aria-label="Topics">{project.data.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+    <div class="prose body"><Content /></div>
+    {
+      project.data.links.length > 0 && (
+        <ul class="links">
+          {project.data.links.map((l) => (
+            <li>
+              <a class="btn" href={l.href} rel="noopener noreferrer" target="_blank">
+                {l.label} ↗<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .back {
+    display: inline-block;
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+    max-width: 22ch;
+  }
+  .lede {
+    font-size: var(--step-1);
+    max-width: 44ch;
+  }
+  .tags,
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .body {
+    margin-block: 2.5rem;
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+</style>
