@@ -1,8 +1,24 @@
-.venv
-.cache
-dev_sanghani_portfolio.egg-info/dependency_links.txt
-dev_sanghani_portfolio.egg-info/PKG-INFO
-dev_sanghani_portfolio.egg-info/requires.txt
-dev_sanghani_portfolio.egg-info/SOURCES.txt
-dev_sanghani_portfolio.egg-info/top_level.txt
-site/
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# tests
+playwright-report/
+test-results/
+coverage/
+
+# env / editors / os
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+
+# raw photo drop folder (originals stay out of git)
+.photo-inbox/

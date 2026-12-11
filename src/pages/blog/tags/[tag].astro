@@ -1,0 +1,44 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PostList from '../../../components/PostList.astro';
+import Base from '../../../layouts/Base.astro';
+import { publishedPosts, slugify, tagCounts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = publishedPosts(await getCollection('blog'), import.meta.env.DEV);
+  return tagCounts(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((p) => p.data.tags.some((t) => slugify(t) === slug)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: CollectionEntry<'blog'>[];
+}
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`Posts tagged #${tag}`} description={`Blog posts by Dev Sanghani tagged ${tag}.`}>
+  <section class="wrap page">
+    <a href="/blog/" class="back mono">← All posts</a>
+    <h1>#{tag}</h1>
+    <PostList posts={posts} headingLevel="h2" />
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .back {
+    display: inline-block;
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+</style>

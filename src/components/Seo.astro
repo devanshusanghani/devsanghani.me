@@ -1,0 +1,46 @@
+---
+import { SITE } from '../data/site';
+import { absoluteUrl, pageTitle, serializeJsonLd } from '../lib/seo';
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  type?: 'website' | 'article' | 'profile';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  published?: Date | undefined;
+  updated?: Date | undefined;
+}
+
+const { title, description = SITE.description, type = 'website', jsonLd = [], noindex = false, published, updated } = Astro.props;
+const fullTitle = pageTitle(title);
+const canonical = absoluteUrl(Astro.url.pathname);
+const image = absoluteUrl(SITE.image);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="author" content={SITE.name} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE.name}, ${SITE.jobTitle}`} />
+{published && <meta property="article:published_time" content={published.toISOString()} />}
+{updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={SITE.twitterHandle} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+{jsonLd.length > 0 && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}

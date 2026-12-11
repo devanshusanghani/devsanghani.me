@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Base from '../layouts/Base.astro';
+import { FOCUS, HOBBIES, SITE } from '../data/site';
+import { publishedPosts } from '../lib/posts';
+import { personJsonLd, websiteJsonLd } from '../lib/seo';
+import { PHOTOS } from '../data/photos';
+
+const mosaic = [PHOTOS.halfDome, PHOTOS.funnyFace, PHOTOS.hammockCamp, PHOTOS.summit];
+
+const projects = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const posts = publishedPosts(await getCollection('blog'), import.meta.env.DEV).slice(0, 3);
+---
+
+<Base type="profile" jsonLd={[personJsonLd(), websiteJsonLd()]}>
+  <section class="hero">
+    <div class="grid-bg backdrop" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="kicker">{SITE.jobTitle}</p>
+        <h1>
+          <span class="name">{SITE.name}</span>
+          <span class="line">{SITE.tagline}</span>
+        </h1>
+        <p class="lede muted">
+          I break into and defend the computers hiding inside trucks, machines and AI systems. PhD researcher in
+          Systems Engineering at Colorado State University's SystemsCyber Lab.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="/projects/">See my work</a>
+          <a class="btn" href="/about/">About me</a>
+        </div>
+      </div>
+      <figure class="terminal" aria-label="Quick facts">
+        <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="term-body mono">
+          <p><span class="ps">$</span> whoami</p>
+          <p class="out">dev sanghani, security researcher</p>
+          <p><span class="ps">$</span> cat ./now</p>
+          <p class="out">PhD @ Colorado State · SystemsCyber Lab</p>
+          <p><span class="ps">$</span> ls ./interests</p>
+          <p class="out">vehicle-security/ ai-security/ ctf/ music/ camping/</p>
+          <p><span class="ps">$</span> <span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="focus-title">
+    <p class="kicker">What I work on</p>
+    <h2 id="focus-title" class="section-title">Security for systems that can't just be rebooted.</h2>
+    <div class="focus">
+      {
+        FOCUS.map((f, i) => (
+          <article class="card" data-reveal>
+            <p class="mono muted idx">0{i + 1}</p>
+            <h3>{f.title}</h3>
+            <p class="muted">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="work-title">
+    <div class="head">
+      <div>
+        <p class="kicker">Selected work</p>
+        <h2 id="work-title" class="section-title">Research & projects</h2>
+      </div>
+      <a href="/projects/" class="more mono">All work →</a>
+    </div>
+    <div class="cards">{projects.map((project) => <ProjectCard project={project} />)}</div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="writing-title">
+    <div class="head">
+      <div>
+        <p class="kicker">Writing</p>
+        <h2 id="writing-title" class="section-title">Notes from the lab</h2>
+      </div>
+      <a href="/blog/" class="more mono">All posts →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section class="section wrap life" aria-labelledby="life-title">
+    <div class="mosaic" data-reveal>
+      {
+        mosaic.map((photo) => (
+          <figure>
+            <Image src={photo.src} alt={photo.alt} width={360} height={440} fit="cover" quality={78} loading="lazy" />
+          </figure>
+        ))
+      }
+    </div>
+    <div>
+      <p class="kicker">Off the clock</p>
+      <h2 id="life-title" class="section-title">Music, mountains and the occasional CTF.</h2>
+      <ul class="hobbies">
+        {
+          HOBBIES.map((h) => (
+            <li>
+              <span class="mono muted">{h.kicker}</span> {h.title}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn" href="/life/">Life outside the lab</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 6rem);
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+  }
+  .scan {
+    position: absolute;
+    inset-inline: 0;
+    height: 30vh;
+    top: -30vh;
+    background: linear-gradient(180deg, transparent, var(--accent-dim), transparent);
+    animation: scan 7s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scan {
+    to {
+      transform: translateY(160vh);
+    }
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+  h1 .name {
+    display: block;
+  }
+  h1 .line {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-top: 0.6em;
+    color: var(--accent);
+    max-width: 22ch;
+  }
+  .lede {
+    font-size: var(--step-1);
+    max-width: 38ch;
+    line-height: 1.5;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .terminal {
+    margin: 0;
+    background: rgb(13 17 23 / 0.85);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 0 80px -20px var(--accent-dim);
+    font-size: 0.85rem;
+  }
+  .term-bar {
+    display: flex;
+    gap: 6px;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .term-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .term-body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .term-body p {
+    margin: 0.2rem 0;
+  }
+  .ps {
+    color: var(--accent);
+  }
+  .out {
+    color: var(--muted);
+    margin-bottom: 0.7rem !important;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .focus,
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .idx {
+    font-size: 0.8rem;
+  }
+  .focus h3 {
+    font-size: var(--step-1);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .head .section-title {
+    margin-bottom: 0;
+  }
+  .more {
+    font-size: var(--step--1);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .life {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .mosaic figure {
+    margin: 0;
+  }
+  .mosaic figure:nth-child(even) {
+    transform: translateY(2rem);
+  }
+  .mosaic img {
+    width: 100%;
+    aspect-ratio: 9 / 11;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+  }
+  .hobbies {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    font-size: var(--step-1);
+  }
+  .hobbies li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hobbies .mono {
+    display: inline-block;
+    width: 6rem;
+    font-size: 0.8rem;
+  }
+  @media (max-width: 52rem) {
+    .hero-inner,
+    .life {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
