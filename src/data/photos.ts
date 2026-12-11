@@ -12,7 +12,6 @@ import portraitOutdoors from '../assets/photos/portrait-outdoors.jpg';
 import sandDunes from '../assets/photos/sand-dunes.jpg';
 import sleepingBag from '../assets/photos/sleeping-bag.jpg';
 import snake from '../assets/photos/snake.jpg';
-import suitBw from '../assets/photos/suit-bw.jpg';
 import summit from '../assets/photos/summit.jpg';
 import yosemiteValley from '../assets/photos/yosemite-valley.jpg';
 
@@ -27,7 +26,6 @@ export interface Photo {
 // then import it here.
 export const PHOTOS = {
   portraitOutdoors: { src: portraitOutdoors, alt: 'Dev Sanghani smiling in a hiking jacket and backpack in front of red sandstone', caption: 'Out on the trail' },
-  suitBw: { src: suitBw, alt: 'Black and white portrait of Dev Sanghani in a suit', caption: 'Conference mode' },
   truck: { src: truck, alt: 'Dev taking a selfie beside the white CyberTruck Challenge box truck on a dirt road', caption: 'CyberTruck Challenge, Colorado State' },
   truck2: { src: truck2, alt: 'Dev pointing at the CyberTruck Challenge and CSU Systems Engineering logos on a box truck', caption: 'Hacking heavy vehicles at CyberTruck Challenge' },
   halfDome: { src: halfDome, alt: 'Dev with a red backpack looking at Half Dome in Yosemite', caption: 'Half Dome, Yosemite' },
