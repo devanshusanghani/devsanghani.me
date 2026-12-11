@@ -5,9 +5,10 @@ import funnyFace from '../assets/photos/funny-face.jpg';
 import halfDome from '../assets/photos/half-dome.jpg';
 import hammock2 from '../assets/photos/hammock-2.jpg';
 import hammockCamp from '../assets/photos/hammock-camp.jpg';
-import labWork from '../assets/photos/lab-work.jpg';
+import truck from '../assets/photos/truck.jpg';
+import truck2 from '../assets/photos/truck-2.jpg';
 import mountainLake from '../assets/photos/mountain-lake.jpg';
-import portraitBw from '../assets/photos/portrait-bw.jpg';
+import portraitOutdoors from '../assets/photos/portrait-outdoors.jpg';
 import sandDunes from '../assets/photos/sand-dunes.jpg';
 import sleepingBag from '../assets/photos/sleeping-bag.jpg';
 import snake from '../assets/photos/snake.jpg';
@@ -25,9 +26,10 @@ export interface Photo {
 //   node scripts/add-photo.mjs ~/Downloads/photo.jpg my-photo
 // then import it here.
 export const PHOTOS = {
-  portraitBw: { src: portraitBw, alt: 'Black and white portrait of Dev Sanghani, hand on chin', caption: 'Thinking about threat models' },
+  portraitOutdoors: { src: portraitOutdoors, alt: 'Dev Sanghani smiling in a hiking jacket and backpack in front of red sandstone', caption: 'Out on the trail' },
   suitBw: { src: suitBw, alt: 'Black and white portrait of Dev Sanghani in a suit', caption: 'Conference mode' },
-  labWork: { src: labWork, alt: 'Dev setting up laptops on a desk in a computer lab', caption: 'Setting up a lab for a workshop' },
+  truck: { src: truck, alt: 'Dev taking a selfie beside the white CyberTruck Challenge box truck on a dirt road', caption: 'CyberTruck Challenge, Colorado State' },
+  truck2: { src: truck2, alt: 'Dev pointing at the CyberTruck Challenge and CSU Systems Engineering logos on a box truck', caption: 'Hacking heavy vehicles at CyberTruck Challenge' },
   halfDome: { src: halfDome, alt: 'Dev with a red backpack looking at Half Dome in Yosemite', caption: 'Half Dome, Yosemite' },
   yosemiteValley: { src: yosemiteValley, alt: 'Dev in sunglasses at Tunnel View, Yosemite Valley', caption: 'Tunnel View, Yosemite' },
   delicateArch: { src: delicateArch, alt: 'Dev hiking in front of Delicate Arch', caption: 'Delicate Arch, Utah' },
@@ -55,4 +57,5 @@ export const GALLERY: Photo[] = [
   PHOTOS.sandDunes,
   PHOTOS.yosemiteValley,
   PHOTOS.hammock2,
+  PHOTOS.truck,
 ];
