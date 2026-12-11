@@ -49,5 +49,5 @@ smmap==5.0.1
 super-collections==0.5.3
 termcolor==2.5.0
 tzdata==2024.2 ; sys_platform == 'win32'
-urllib3==2.3.0
+urllib3==2.8.0
 watchdog==6.0.0
