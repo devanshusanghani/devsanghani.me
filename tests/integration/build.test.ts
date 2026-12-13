@@ -4,6 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { inflateRawSync } from 'node:zlib';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const DIST = join(process.cwd(), 'dist');
@@ -194,5 +195,64 @@ describe('built images', () => {
       .map((f) => [relative(DIST, f), findMetadata(readFileSync(f), f)] as const)
       .filter(([, found]) => found.length);
     expect(leaks).toEqual([]);
+  });
+});
+
+describe('resume downloads', () => {
+  const dir = join(DIST, 'resume');
+  const file = (ext: string) => readFileSync(join(dir, `Dev_Sanghani_Resume.${ext}`));
+  // The public resume carries Dev's CSU email and nothing else: no other address, no phone number.
+  const ALLOWED_EMAIL = 'dev.sanghani@colostate.edu';
+  const EMAILS = /[\w.+-]+@[\w-]+\.[\w.-]*\w/g;
+  const PHONE = /(\+\d{1,3}[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/;
+
+  // Minimal zip reader: a .docx is a zip, and we only need one entry's text.
+  function unzipEntry(zip: Buffer, name: string): string {
+    const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    let p = zip.readUInt32LE(end + 16);
+    for (let n = zip.readUInt16LE(end + 10); n > 0; n--) {
+      const method = zip.readUInt16LE(p + 10), size = zip.readUInt32LE(p + 20);
+      const nameLen = zip.readUInt16LE(p + 28), extra = zip.readUInt16LE(p + 30), comment = zip.readUInt16LE(p + 32);
+      const local = zip.readUInt32LE(p + 42);
+      if (zip.subarray(p + 46, p + 46 + nameLen).toString() === name) {
+        const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+        const data = zip.subarray(start, start + size);
+        return (method === 8 ? inflateRawSync(data) : data).toString('utf8');
+      }
+      p += 46 + nameLen + extra + comment;
+    }
+    throw new Error(`${name} not found in zip`);
+  }
+
+  it('ships the PDF, Word and LaTeX versions', () => {
+    for (const ext of ['pdf', 'docx', 'tex']) expect(existsSync(join(dir, `Dev_Sanghani_Resume.${ext}`)), ext).toBe(true);
+  });
+
+  it('PDF is one page with no dates, producer or TeX banner', () => {
+    const pdf = file('pdf').toString('latin1');
+    expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1);
+    expect(pdf).not.toMatch(/CreationDate|ModDate|PTEX\.Fullbanner/);
+    expect(pdf).not.toMatch(/\/Producer\s*\([^)]/);
+    expect(pdf).not.toMatch(/\/Creator\s*\([^)]/);
+  });
+
+  it('Word file carries no author or real dates', () => {
+    const core = unzipEntry(file('docx'), 'docProps/core.xml');
+    expect(core).not.toMatch(/<dc:creator>[^<]/);
+    expect(core).not.toMatch(/<cp:lastModifiedBy>[^<]/);
+    for (const [, year] of core.matchAll(/<dcterms:\w+[^>]*>(\d{4})/g)) expect(year).toBe('1970');
+  });
+
+  it('contains no phone number and no email besides the CSU one', () => {
+    const texts = {
+      tex: file('tex').toString('utf8'),
+      // Page text is compressed, so check the PDF's link targets; the .tex above is the source of its text.
+      pdf: (file('pdf').toString('latin1').match(/\/URI\s*\([^)]*\)/g) ?? []).join(' '),
+      docx: unzipEntry(file('docx'), 'word/document.xml').replace(/<[^>]+>/g, ' '),
+    };
+    for (const [name, text] of Object.entries(texts)) {
+      expect([...new Set(text.match(EMAILS) ?? [])], name).toEqual([ALLOWED_EMAIL]);
+      expect(text, name).not.toMatch(PHONE);
+    }
   });
 });

@@ -1,0 +1,76 @@
+% Dev Sanghani resume: the single source for the PDF and Word downloads.
+% Edit this file, then run `npm run resume` to rebuild the PDF and Word copies in public/resume/.
+\documentclass[10pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[margin=0.45in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,pdfcreator={},pdfproducer={},pdfauthor={Dev Sanghani},pdftitle={Dev Sanghani - Resume}]{hyperref}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0pt,parsep=0pt,topsep=1pt}
+\titleformat{\section}{\bfseries\uppercase}{}{0pt}{}[\vspace{-4pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\pagestyle{empty}
+\linespread{0.96}
+\setlength{\parindent}{0pt}
+\newcommand{\role}[4]{\textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par}
+
+\begin{document}\small
+
+\begin{center}
+  {\Large\bfseries Dev Sanghani}\\[2pt]
+  Product Security \& Systems Engineer (MBSE) | Vehicle, Industrial \& Embedded Cybersecurity\\[2pt]
+  Fort Collins, Colorado, USA \textbullet{}
+  \href{mailto:dev.sanghani@colostate.edu}{dev.sanghani@colostate.edu}\\
+  \href{https://devsanghani.me}{devsanghani.me} \textbullet{}
+  \href{https://www.linkedin.com/in/devanshusanghani/}{linkedin.com/in/devanshusanghani} \textbullet{}
+  \href{https://github.com/devanshusanghani}{github.com/devanshusanghani}
+\end{center}
+
+\section{Profile}
+Systems engineer and cybersecurity researcher applying model-based systems engineering to safety- and security-critical vehicle platforms. PhD researcher at Colorado State University's SystemsCyber Lab, owning the SysML requirements model and certification test plan for an FMCSA-sponsored study of 49 CFR Part 395 Appendix A and building secure ELD hardware and software. Four years of teaching and training development alongside industry experience in security operations and NIST 800-171 compliance engineering. Seeking systems engineering and product security roles in aerospace, defense, and heavy-vehicle programs.
+
+\section{Core Competencies}
+\textbf{MBSE \& Systems Engineering:} SysML v1.x (Cameo Systems Modeler / CATIA MSOSA), SysML v2 and KerML, requirements engineering and ISO/IEC 29148 analysis, traceability and verification allocation, use-case and activity modeling, system-level V\&V and test planning, interface management\\[2pt]
+\textbf{Automotive \& Industrial Security:} CAN / SAE J1939, ELD and telematics security, GNSS spoofing analysis, cellular attack surfaces (IMSI catching), ECU and hardware reverse engineering, secure boot and HSM key management (ATECC608), STRIDE threat modeling, ISO/SAE 21434 and IEC 62443 concepts\\[2pt]
+\textbf{Security \& Engineering:} Cryptographic protocol design (P-256 ECDH, mutual auth, certificate pinning), incident response, vulnerability assessment, NIST 800-171 / ITAR / EAR; Python, C/C++, Dart/Flutter, C\#/.NET, SQL, Bash; Linux, embedded firmware, FastAPI/PostgreSQL, Git, Azure DevOps
+
+\section{Experience}
+\role{Graduate Research Assistant -- Systems Engineering \& Cybersecurity}{Aug 2025 -- Present}{Colorado State University, SystemsCyber Lab}{Fort Collins, CO}
+\begin{itemize}
+  \item \textbf{ELD certification research (FMCSA-sponsored):} Own the SysML requirements model of the federal ELD rule (49 CFR Part 395, Appendix A); ran an ISO/IEC 29148 quality audit, verification allocation and clause coverage analysis, and am authoring certification requirements and a multi-level test plan, including cybersecurity and tamper-resistance requirements the current rule does not cover.
+  \item \textbf{ELD prototyping:} Lead engineer for a secure ELD reference design: a microcontroller gateway with a hardware secure element and GNSS, and a cross-platform driver app with a mutually authenticated session to the backend and passkey/biometric login, designed so the ELD stays the single source of truth for duty records.
+  \item \textbf{Driver identification (ORNL collaboration):} Built the study protocol and in-cabin sensing pipeline for non-invasive biometric driver identification in heavy trucks; led participant data collection and dataset validation behind the 2026 ORNL technical report. Current research links it to the ELD prototype for driver-bound, tamper-evident duty records.
+  \item Presented GNSS spoofing and HMI security findings at the Woodward Product Cybersecurity Workshop 2026; IT and lab lead for the CyberAuto Challenge.
+\end{itemize}
+
+\role{Information Security Analyst}{Jun 2023 -- Dec 2023}{AirBoss of America}{Auburn Hills, MI}
+\begin{itemize}
+  \item Authored DLP policy aligned to NIST 800-171 for ITAR/EAR-controlled data and led enterprise data classification in Microsoft Purview, raising measured compliance coverage 40\%.
+  \item Engineered a .NET Double Key Encryption solution and hardened Azure (WAF, geo-blocking); core responder for phishing, malware, and account-compromise incidents.
+\end{itemize}
+
+\role{Cybersecurity Research Associate \& Graduate Teaching Assistant}{Sep 2022 -- Jun 2025}{Michigan Technological University}{Houghton, MI}
+\begin{itemize}
+  \item Developed and delivered graduate security training (40+ students per cohort) and TA'd Machine Learning in Cybersecurity, Model-Driven Software Development, and the GenCyber camp; built an LLM teaching assistant adopted by 30+ students and deployed the lab's GPU research servers.
+  \item Red-team/CTF committee: 17th at National Cyber League, 12th at Cyberseed, attack phase at MITRE eCTF 2024.
+\end{itemize}
+
+\role{Senior Systems Engineer (promoted from Systems Engineer)}{Oct 2020 -- Jul 2022}{Infosys}{Bengaluru, India}
+\begin{itemize}
+  \item Delivered an Angular/.NET/SQL Server platform on Azure, cutting production downtime and improving performance 20--25\%; mentored a 5-engineer team on architecture and CI/CD. INSTA Award recipient.
+\end{itemize}
+
+\section{Publications}
+D.~Sanghani, K.~Musgrove, C.~Green, D.~Lewis, E.~E.~Gallegos, J.~Daily, et al. ``Sensor and Model Development for Real-Time Driver Identification.'' Oak Ridge National Laboratory technical report, 2026. \href{https://doi.org/10.2172/3520416}{doi:10.2172/3520416}
+
+\section{Education}
+\textbf{PhD, Systems Engineering} (in progress) -- Colorado State University \hfill Aug 2025 -- Present\\
+\textbf{MS, Cybersecurity} -- Michigan Technological University \hfill Aug 2022 -- Apr 2024\\
+\textbf{BTech, Software Engineering} -- SRM University \hfill 2016 -- 2020
+
+\end{document}
