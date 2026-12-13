@@ -17,7 +17,8 @@
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
     "test:all": "npm run check && npm test && npm run test:e2e",
-    "new:post": "node scripts/new-post.mjs"
+    "new:post": "node scripts/new-post.mjs",
+    "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

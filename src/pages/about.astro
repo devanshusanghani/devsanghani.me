@@ -5,6 +5,15 @@ import { CHALLENGES, EDUCATION, EXPERIENCE, HIGHLIGHTS, LANGUAGES, PUBLICATIONS,
 import { formatMonth } from '../lib/posts';
 import { breadcrumbJsonLd, personJsonLd } from '../lib/seo';
 import { PHOTOS } from '../data/photos';
+import { statSync } from 'node:fs';
+
+// Sizes are read at build time so the hints never go stale. Rebuild the files with `npm run resume`.
+const kb = (ext: string) => Math.max(1, Math.round(statSync(`public/resume/Dev_Sanghani_Resume.${ext}`).size / 1024));
+const RESUME = [
+  { ext: 'pdf', label: 'PDF', hint: `1 page · ${kb('pdf')} KB` },
+  { ext: 'docx', label: 'Word', hint: `.docx · ${kb('docx')} KB` },
+  { ext: 'tex', label: 'LaTeX source', hint: `.tex · ${kb('tex')} KB` },
+];
 ---
 
 <Base
@@ -34,6 +43,23 @@ import { PHOTOS } from '../data/photos';
       </div>
     </div>
     <Image src={PHOTOS.redCarpet.src} alt={PHOTOS.redCarpet.alt} width={560} quality={80} class="portrait" loading="eager" />
+  </section>
+
+  <section class="section wrap resume" aria-labelledby="resume">
+    <h2 id="resume" class="section-title">Resume</h2>
+    <p class="muted">One page, the same content in three formats.</p>
+    <ul class="resume-links">
+      {
+        RESUME.map((r) => (
+          <li>
+            <a class="btn" href={`/resume/Dev_Sanghani_Resume.${r.ext}`} download>
+              Download {r.label}
+            </a>
+            <span class="mono muted">{r.hint}</span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="section wrap" aria-labelledby="exp">
@@ -137,6 +163,18 @@ import { PHOTOS } from '../data/photos';
 </Base>
 
 <style>
+  .resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .resume-links li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
   .intro {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
