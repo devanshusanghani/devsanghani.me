@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "npm run test:unit && npm run build && npm run test:integration",
-    "test:unit": "vitest run --project unit",
+    "test:unit": "vitest run --project unit --coverage",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
     "test:all": "npm run check && npm test && npm run test:e2e",
@@ -21,22 +21,24 @@
     "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
-    "typescript": "^7.1.2",
+    "@playwright/test": "^1.66.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "overrides": {
+    "css-select": "^7.0.0",
     "css-what": "^8.1.0"
   }
 }

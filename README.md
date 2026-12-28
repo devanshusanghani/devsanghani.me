@@ -46,10 +46,13 @@ build instead of shipping a broken page:
 
 ## Tests
 
+**Every check below is mandatory.** The rules, and what each kind of test must cover, are in
+[TESTING.md](TESTING.md). CI enforces them, and nothing deploys unless all of them pass.
+
 | Command                    | What it checks                                                                            |
 | -------------------------- | ----------------------------------------------------------------------------------------- |
 | `npm run check`            | TypeScript and Astro templates                                                            |
-| `npm run test:unit`        | SEO/JSON-LD helpers, post sorting, slugs, dates, and the data file                        |
+| `npm run test:unit`        | Helpers in `src/lib` at 100% coverage, image metadata, dependency overrides, test rules     |
 | `npm test`                 | Unit tests, a production build, then integration tests over every built page              |
 | `npm run test:e2e`         | Playwright on desktop and mobile: navigation, 404, redirects, CSP errors, axe WCAG 2.2 AA |
 | `npm run test:all`         | All of the above                                                                          |
@@ -66,8 +69,8 @@ OWASP Top 10 and NIST guidance.
 
 ## Deployment
 
-CI runs on every pull request. Pushing to `main` deploys to GitHub Pages via
-`.github/workflows/deploy.yml`.
+CI runs on every pull request. Pushing to `main` runs the same checks and, only if they all pass,
+deploys that tested build to GitHub Pages via `.github/workflows/deploy.yml`.
 
 **Recommended: Cloudflare Pages.** GitHub Pages ignores `public/_headers`, so HSTS,
 `frame-ancestors`, `Permissions-Policy` and the other response headers only apply on a host that
@@ -77,6 +80,9 @@ domain and delete `deploy.yml`.
 
 ## Notes
 
-- `package.json` overrides `css-what` to 8.x to clear a moderate advisory in Astro's SVG optimiser
-  (`svgo`). Drop the override once Astro ships a fixed `svgo`.
+- `package.json` overrides `css-select` to 7.x and `css-what` to 8.x to clear advisories in Astro's
+  SVG optimiser (`svgo`); css-select 7 brings the fixed `domutils` 4.1+. Drop both once `svgo` ships
+  with them. `tests/unit/dependencies.test.ts` proves the override works.
+- TypeScript stays on 6.x until `@astrojs/check` supports 7. `npm ci` refuses the mix, and
+  `.github/dependabot.yml` stops Dependabot from proposing it.
 - Code highlighting uses Prism because Shiki's inline styles can't run under a strict CSP.

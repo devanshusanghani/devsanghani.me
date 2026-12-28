@@ -16,27 +16,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # Every mandatory check in TESTING.md. A failure here blocks the deploy.
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  # Packages the exact build that was tested instead of building again.
+  package:
+    needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run test:unit
-      - run: npm run build
-      - run: npm run test:integration
+          name: site
+          path: dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          include-hidden-files: true # .well-known/security.txt
 
   deploy:
-    needs: build
+    needs: package
     runs-on: ubuntu-latest
     permissions:
       pages: write
