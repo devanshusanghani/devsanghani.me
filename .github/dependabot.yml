@@ -9,6 +9,11 @@ updates:
         patterns: ['astro', '@astrojs/*']
       testing:
         patterns: ['vitest', '@playwright/test', '@axe-core/*']
+    ignore:
+      # @astrojs/check (type checking for .astro files) only supports TypeScript 5 and 6, and npm ci
+      # refuses to install with 7. Remove this once its peer dependency allows 7.
+      - dependency-name: typescript
+        versions: ['>=7']
   - package-ecosystem: github-actions
     directory: /
     schedule:

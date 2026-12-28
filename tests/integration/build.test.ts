@@ -24,6 +24,9 @@ const metaContent = (html: string, key: string) => {
   return tag ? attr(tag, 'content') : undefined;
 };
 
+// Compares the parsed origin: a prefix check would accept //evil.example and https://devsanghani.me.evil.example.
+const isOwnOrigin = (url: string) => new URL(url, ORIGIN).origin === ORIGIN;
+
 let pages: { path: string; html: string }[] = [];
 
 beforeAll(() => {
@@ -92,14 +95,20 @@ describe('every page', () => {
 
   it('loads no third-party or insecure resources', () => {
     for (const { path, html } of pages) {
-      for (const m of html.matchAll(/<(?:script|link|img|iframe|source)\b[^>]*>/g)) {
+      for (const m of html.matchAll(/<(?:script|link|img|iframe|source)\b[^>]*>/gi)) {
         const tag = m[0];
         if (/rel="(canonical|alternate|me)"/.test(tag)) continue;
         const url = attr(tag, 'src') ?? attr(tag, 'href');
         if (!url) continue;
-        expect(url.startsWith('/') || url.startsWith(ORIGIN), `${path}: ${tag}`).toBe(true);
+        expect(isOwnOrigin(url), `${path}: ${tag}`).toBe(true);
       }
     }
+  });
+
+  it('own-origin check rejects lookalike and protocol-relative URLs', () => {
+    expect(['/a.js', `${ORIGIN}/a.js`].map(isOwnOrigin)).toEqual([true, true]);
+    const foreign = ['//evil.example/a.js', `${ORIGIN}.evil.example/a.js`, 'http://devsanghani.me/a.js', 'data:text/javascript,1'];
+    expect(foreign.map(isOwnOrigin)).toEqual([false, false, false, false]);
   });
 
   it('protects links that open a new tab (reverse tabnabbing)', () => {

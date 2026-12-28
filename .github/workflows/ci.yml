@@ -1,9 +1,9 @@
 name: CI
 
+# Pushes to main run this through deploy.yml, which only deploys if every job here passes.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -51,15 +51,14 @@ jobs:
         with:
           name: site
           path: dist/
+          include-hidden-files: true # .well-known/security.txt
           retention-days: 7
 
+  # Findings show in the job summary, so this needs no write access to pull requests.
   dependency-review:
     name: Dependency review
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,4 +66,3 @@ jobs:
       - uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: moderate
-          comment-summary-in-pr: on-failure

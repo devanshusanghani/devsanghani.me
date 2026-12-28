@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SITE, SOCIALS } from '../data/site';
-import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, pageTitle, personJsonLd, serializeJsonLd } from './seo';
+import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, pageTitle, personJsonLd, serializeJsonLd, websiteJsonLd } from './seo';
 
 describe('absoluteUrl', () => {
   it('builds absolute URLs on the site origin', () => {
@@ -24,6 +24,12 @@ describe('pageTitle', () => {
 });
 
 describe('JSON-LD', () => {
+  it('ties the website to its author', () => {
+    const site = websiteJsonLd();
+    expect(site).toMatchObject({ '@type': 'WebSite', url: SITE.url, name: SITE.name });
+    expect(site.author).toEqual({ '@id': personJsonLd()['@id'] });
+  });
+
   it('describes the person with every social profile as sameAs', () => {
     const ld = personJsonLd();
     expect(ld['@type']).toBe('Person');

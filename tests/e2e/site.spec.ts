@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 const PAGES = ['/', '/about/', '/projects/', '/projects/heavy-vehicle-security/', '/blog/', '/blog/ssh-key-authentication/', '/blog/tags/ssh/', '/life/'];
 
+const MAX_PAGE_BYTES = 1_000_000;
+
 /** Collects console errors, uncaught exceptions and CSP violations while a page loads. */
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -19,6 +21,19 @@ for (const path of PAGES) {
       expect(res?.status()).toBe(200);
       await page.waitForLoadState('networkidle');
       expect(errors).toEqual([]);
+    });
+
+    test('loads every request successfully within the page weight budget', async ({ page }) => {
+      const failed: string[] = [];
+      const sizes: Promise<number>[] = [];
+      page.on('requestfailed', (r) => failed.push(r.url()));
+      page.on('response', (r) => r.status() >= 400 && failed.push(`${r.status()} ${r.url()}`));
+      page.on('requestfinished', (r) => sizes.push(r.sizes().then((s) => s.responseBodySize)));
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const bytes = (await Promise.all(sizes)).reduce((sum, n) => sum + n, 0);
+      expect(failed).toEqual([]);
+      expect(bytes).toBeGreaterThan(0);
+      expect(bytes).toBeLessThan(MAX_PAGE_BYTES);
     });
 
     test('has no detectable WCAG 2.2 AA violations', async ({ page }) => {
@@ -46,8 +61,7 @@ test('main navigation reaches every section', async ({ page }) => {
   }
 });
 
-test('skip link moves keyboard focus to the main content', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'keyboard navigation is a desktop concern');
+test('skip link moves keyboard focus to the main content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Skip to content' });
@@ -99,4 +113,15 @@ test('content stays visible without JavaScript', async ({ browser }) => {
   await expect(page.getByRole('heading', { name: 'Research & projects' })).toBeVisible();
   await expect(page.locator('.reveal-pending')).toHaveCount(0);
   await context.close();
+});
+
+test('the CSP blocks an injected inline script', async ({ page }) => {
+  await page.goto('/');
+  const ran = await page.evaluate(() => {
+    const script = document.createElement('script');
+    script.textContent = 'window.__injected = true';
+    document.body.append(script);
+    return '__injected' in window;
+  });
+  expect(ran).toBe(false);
 });

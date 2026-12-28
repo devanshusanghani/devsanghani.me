@@ -46,6 +46,13 @@ describe('tagCounts', () => {
   });
 });
 
+describe('tagCounts edge cases', () => {
+  it('ignores untagged posts and breaks ties alphabetically', () => {
+    const posts = [post('a', '2025-01-01', { tags: ['SSH', 'Linux'] }), post('b', '2025-01-02')];
+    expect(tagCounts(posts).map((t) => t.tag)).toEqual(['Linux', 'SSH']);
+  });
+});
+
 describe('readingTime', () => {
   it('is at least one minute', () => {
     expect(readingTime('')).toBe(1);
